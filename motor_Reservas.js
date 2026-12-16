@@ -84,6 +84,7 @@ if (
     horarioValido === true
 ) {
     reservaAutorizada = true;
+    turnoConfirmado = true;
     cuposDisponibles--;
 
     console.log(`[EXITO] Reserva autorizada. Cupos restantes: ${cuposDisponibles}`);
@@ -93,7 +94,7 @@ if (
 }
 
 
-// =========================================================================
+// 
 //  REGLA DE NEGOCIO 2: CALCULO DE DESCUENTOS Y TARIFA FINAL
 //
 // Una vez autorizada la reserva, el sistema verificará si el cliente ingresó
@@ -105,7 +106,7 @@ if (
 // Finalmente, calculará el importe total que deberá abonar el cliente y
 // mostrará un resumen con el precio base, el descuento aplicado y el precio
 // final.
-// =========================================================================
+// 
 
 if (reservaAutorizada === true) {
 
@@ -125,20 +126,20 @@ if (reservaAutorizada === true) {
     }
 
     // Calculos matematicos
-    const montoDescuento = precioBase * porcentajeDescuento;
-    const precioFinal = precioBase - montoDescuento;
+    descuento = precioBase * porcentajeDescuento;
+    precioFinal = precioBase - descuento;
 
     // Resumen de la reserva
     console.log(`
-----------------------------------------------------
+
 RESUMEN DE FACTURACION DE EO ATHLETIC
-----------------------------------------------------
+
 Cliente: ${nombreCliente}
 Servicio: ${servicioSeleccionado}
 Fecha: ${fechaTurno}
 Horario: ${horaTurno} a ${horaFinTurno}
 Precio base: $${precioBase}
-Descuento aplicado: -$${montoDescuento}
+Descuento aplicado: -$${descuento}
 TOTAL FINAL: $${precioFinal}
 ----------------------------------------------------
 ¡Reserva confirmada!
@@ -160,7 +161,7 @@ TOTAL FINAL: $${precioFinal}
 // Precio base: $60000
 // Descuento aplicado: -$12000
 // TOTAL FINAL: $48000
-// ----------------------------------------------------
+// 
 // ¡Reserva confirmada!
 
 //Escenario B:
@@ -171,10 +172,14 @@ TOTAL FINAL: $${precioFinal}
 // Precio base: $60000
 // Descuento aplicado: -$0
 // TOTAL FINAL: $60000
-// ----------------------------------------------------
+// 
 // ¡Reserva confirmada!
 
 
 //Escenario C:
 //[RECHAZADO] No es posible reservar. Verifique su suscripcion, pago, horario o disponibilidad.
 //Proceso finalizado sin confirmar la reserva.
+// 
+// PROYECTO INTEGRADOR - MODULO 2
+// MOTOR DE DATOS Y DECISIONES
+// Emprendimiento: EO Athletic
